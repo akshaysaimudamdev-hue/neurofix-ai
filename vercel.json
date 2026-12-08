@@ -4,11 +4,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "includeFiles": [
-        "backend/**",
-        "training/**",
-        "models/**"
-      ]
+     "includeFiles": "{backend,training,models}/**"
     }
   }
 }
