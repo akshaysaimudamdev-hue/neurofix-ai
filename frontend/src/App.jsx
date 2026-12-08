@@ -40,8 +40,7 @@ import {
   Braces,
 } from "lucide-react";
 
-const API_URL = "http://127.0.0.1:8000";
-
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const DEFAULT_CODE = `def calculate_sum(a, b):
     result = a + b
     return result
