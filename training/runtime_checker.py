@@ -1,10 +1,17 @@
-
 import ast
-import subprocess
-import sys
-import tempfile
 import os
 import re
+from pathlib import Path
+
+from dotenv import load_dotenv
+from e2b_code_interpreter import Sandbox
+
+
+# Load local backend environment variables.
+# On deployment, E2B_API_KEY should be configured in the host dashboard.
+ROOT_DIR = Path(__file__).resolve().parent.parent
+ENV_PATH = ROOT_DIR / "backend" / ".env"
+load_dotenv(dotenv_path=ENV_PATH, override=False)
 
 
 def check_python_code(code):
@@ -22,54 +29,68 @@ def check_python_code(code):
             "output": ""
         }
 
-    file_path = None
+    # Step 2: Check E2B API key
+    if not os.getenv("E2B_API_KEY"):
+        return {
+            "status": "execution_error",
+            "error_type": "ConfigurationError",
+            "message": "E2B API key is not configured.",
+            "line": None,
+            "output": ""
+        }
+
+    sandbox = None
 
     try:
-        # Step 2: Create temporary Python file
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            suffix=".py",
-            delete=False,
-            encoding="utf-8"
-        ) as temp_file:
+        # Step 3: Create an isolated E2B sandbox
+        sandbox = Sandbox.create(
+            timeout=60,
+            allow_internet_access=False,
+            network={"allow_public_traffic": False}
+        )
 
-            temp_file.write(code)
-            file_path = temp_file.name
-
-        # Step 3: Execute Python code
-        result = subprocess.run(
-            [sys.executable, file_path],
-            capture_output=True,
-            text=True,
+        # Step 4: Execute Python code with a 3-second limit
+        execution = sandbox.run_code(
+            code,
             timeout=3
         )
 
-        actual_output = result.stdout.strip()
+        # Capture standard output and error
+        actual_output = "".join(
+            execution.logs.stdout
+        ).strip()
 
-        # Step 4: Detect runtime errors
-        if result.returncode != 0:
+        error_output = "".join(
+            execution.logs.stderr
+        ).strip()
 
-            error_traceback = result.stderr.strip()
+        # Step 5: Detect runtime errors
+        if execution.error:
+
+            error = execution.error
+
+            error_type = getattr(
+                error, "name", "RuntimeError"
+            )
+
+            error_message = getattr(
+                error, "value", "Python execution failed."
+            )
+
+            traceback_text = getattr(
+                error, "traceback", ""
+            )
 
             error_line = None
-            error_type = "RuntimeError"
-            error_message = error_traceback
 
-            # Extract line number from traceback
-            pattern = rf'File "{re.escape(file_path)}", line (\d+)'
+            if isinstance(traceback_text, str):
+                matches = re.findall(
+                    r'line (\d+)',
+                    traceback_text
+                )
 
-            matches = re.findall(pattern, error_traceback)
-
-            if matches:
-                error_line = int(matches[-1])
-
-            # Extract actual exception type and message
-            last_line = error_traceback.splitlines()[-1]
-
-            if ":" in last_line:
-                error_type, error_message = last_line.split(":", 1)
-                error_type = error_type.strip()
-                error_message = error_message.strip()
+                if matches:
+                    error_line = int(matches[-1])
 
             return {
                 "status": "runtime_error",
@@ -79,7 +100,7 @@ def check_python_code(code):
                 "output": actual_output
             }
 
-        # Step 5: Successful execution
+        # Step 6: Successful execution
         return {
             "status": "no_bug",
             "error_type": None,
@@ -88,38 +109,37 @@ def check_python_code(code):
             "output": actual_output
         }
 
-    except subprocess.TimeoutExpired as error:
-
-        partial_output = error.stdout or ""
-
-        if isinstance(partial_output, bytes):
-            partial_output = partial_output.decode(
-                "utf-8",
-                errors="replace"
-            )
-
-        return {
-            "status": "timeout",
-            "error_type": "ExecutionTimeout",
-            "message": "Execution exceeded the 3-second time limit.",
-            "line": None,
-            "output": partial_output.strip()
-        }
-
     except Exception as error:
+
+        error_name = type(error).__name__
+        error_message = str(error)
+
+        # Handle execution timeout
+        if "timeout" in error_name.lower() or "timeout" in error_message.lower():
+            return {
+                "status": "timeout",
+                "error_type": "ExecutionTimeout",
+                "message": "Execution exceeded the 3-second time limit.",
+                "line": None,
+                "output": ""
+            }
 
         return {
             "status": "execution_error",
-            "error_type": type(error).__name__,
-            "message": str(error),
+            "error_type": error_name,
+            "message": error_message,
             "line": None,
             "output": ""
         }
 
     finally:
 
-        if file_path and os.path.exists(file_path):
-            os.remove(file_path)
+        # Step 7: Always destroy the sandbox
+        if sandbox is not None:
+            try:
+                sandbox.kill()
+            except Exception:
+                pass
 
 
 if __name__ == "__main__":
@@ -139,10 +159,10 @@ if __name__ == "__main__":
 
             except (KeyboardInterrupt, EOFError):
                 print("\nExiting...")
-                sys.exit(0)
+                raise SystemExit(0)
 
             if line.lower().strip() == "exit" and not lines:
-                sys.exit(0)
+                raise SystemExit(0)
 
             if not line:
                 break
