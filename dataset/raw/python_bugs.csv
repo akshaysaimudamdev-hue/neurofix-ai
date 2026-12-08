@@ -1,0 +1,425 @@
+code,label,explanation
+"values = [1, 2, 3]
+print(values[16])",runtime_error,List index out of range
+"def function_7(x):
+    return x + 7",no_bug,Valid function
+"total = 10
+price = 20
+print(total - price)",logic_error,Incorrect arithmetic
+"numbers = [3, 4]
+print(len(numbers))",no_bug,Valid list operation
+"a = 6
+b = 2
+print(a - b)",logic_error,Incorrect operation when addition is intended
+"score = 21
+if score < 35:
+    print('Pass')",logic_error,Potentially incorrect pass condition
+"if value_3 > 10
+    print(value_3)",syntax_error,Missing colon in conditional
+"def greet()
+    print('Hello')",syntax_error,Missing colon
+"values = [1, 2, 3]
+print(values[14])",runtime_error,List index out of range
+"if x == 4
+    print('Matched')",syntax_error,Missing colon in conditional
+"length = 8
+width = 5
+area = length + width",logic_error,Incorrect rectangle area calculation
+"for item_0 in range(5):
+    print(item_0)",no_bug,Valid loop
+"score = 28
+if score < 35:
+    print('Pass')",logic_error,Potentially incorrect pass condition
+"result = 6 / 0
+print(result)",runtime_error,Division by zero
+"for i in range(3):
+    print(i * 2)",no_bug,Valid Python example
+"value = 7
+print(value + 5)",no_bug,Valid arithmetic operation
+"if x == 5
+    print('Matched')",syntax_error,Missing colon in conditional
+"length = 2
+width = 5
+area = length + width",logic_error,Incorrect rectangle area calculation
+"def calculate_0(x, y)
+    return x + y",syntax_error,Missing colon in function
+"while x < 10
+    x += 1",syntax_error,Missing colon
+"def square(x):
+    return x * x",no_bug,Valid Python example
+"if value_5 > 10
+    print(value_5)",syntax_error,Missing colon in conditional
+"if x == 2
+    print('Matched')",syntax_error,Missing colon in conditional
+"score = 26
+if score < 35:
+    print('Pass')",logic_error,Potentially incorrect pass condition
+"def function_6(x):
+    return x + 6",no_bug,Valid function
+"value = 2
+print(value + 5)",no_bug,Valid arithmetic operation
+"if x == 7
+    print('Matched')",syntax_error,Missing colon in conditional
+"a = 5
+b = 2
+print(a - b)",logic_error,Incorrect operation when addition is intended
+if True print('Hello'),syntax_error,Invalid conditional syntax
+"numbers = [4, 5]
+print(len(numbers))",no_bug,Valid list operation
+"def calculate_7(x, y)
+    return x + y",syntax_error,Missing colon in function
+"score = 22
+if score < 35:
+    print('Pass')",logic_error,Potentially incorrect pass condition
+"if value_2 > 10
+    print(value_2)",syntax_error,Missing colon in conditional
+"def calculate_6(x, y)
+    return x + y",syntax_error,Missing colon in function
+"def greet():
+    return 'Hello'",no_bug,Valid Python example
+"values = [1, 2, 3]
+print(values[19])",runtime_error,List index out of range
+"values = [1, 2, 3]
+print(values[11])",runtime_error,List index out of range
+"numbers = [5, 6]
+print(len(numbers))",no_bug,Valid list operation
+"def calculate_2(x, y)
+    return x + y",syntax_error,Missing colon in function
+"for item_2 in range(5):
+    print(item_2)",no_bug,Valid loop
+"for item_1 in range(5):
+    print(item_1)",no_bug,Valid loop
+"values = [1, 2, 3]
+print(values[10])",runtime_error,List index out of range
+"if value_0 > 10
+    print(value_0)",syntax_error,Missing colon in conditional
+"number = 6
+if number % 2 == 1:
+    print('Even')",logic_error,Incorrect even-number condition
+"value = 0
+print(value + 5)",no_bug,Valid arithmetic operation
+print(unknown_variable),runtime_error,Undefined variable
+"score = 25
+if score < 35:
+    print('Pass')",logic_error,Potentially incorrect pass condition
+"marks = 90
+if marks >= 35:
+    print('Fail')",logic_error,Reversed result
+"result = 3 / 0
+print(result)",runtime_error,Division by zero
+"a = 8
+b = 2
+print(a - b)",logic_error,Incorrect operation when addition is intended
+"length = 5
+width = 4
+area = length + width",logic_error,Incorrect area calculation
+number = int('invalid_5'),runtime_error,Invalid integer conversion
+"score = 80
+if score < 50:
+    print('Pass')",logic_error,Incorrect comparison
+"number = 7
+if number % 2 == 1:
+    print('Even')",logic_error,Incorrect even-number condition
+"if x == 3
+    print('Matched')",syntax_error,Missing colon in conditional
+"if x > 5
+    print(x)",syntax_error,Missing colon
+"value = 1
+print(value + 5)",no_bug,Valid arithmetic operation
+"numbers = [2, 3]
+print(len(numbers))",no_bug,Valid list operation
+"if value_6 > 10
+    print(value_6)",syntax_error,Missing colon in conditional
+print(missing_variable_0),runtime_error,Undefined variable
+"numbers = [1, 2, 3]
+print(numbers[0])",logic_error,Potentially incorrect index
+"def calculate_8(x, y)
+    return x + y",syntax_error,Missing colon in function
+"name = 'Akshay'
+print(name)",no_bug,Valid Python example
+"for item_6 in range(5):
+    print(item_6)",no_bug,Valid loop
+"length = 7
+width = 5
+area = length + width",logic_error,Incorrect rectangle area calculation
+"result = 8 / 0
+print(result)",runtime_error,Division by zero
+"a = 10
+b = 2
+print(a - b)",logic_error,Incorrect operation when addition is intended
+"if value_9 > 10
+    print(value_9)",syntax_error,Missing colon in conditional
+"if value_4 > 10
+    print(value_4)",syntax_error,Missing colon in conditional
+"for item_7 in range(5):
+    print(item_7)",no_bug,Valid loop
+"number = 8
+if number % 2 == 1:
+    print('Even')",logic_error,Incorrect even-number condition
+"for item_9 in range(5):
+    print(item_9)",no_bug,Valid loop
+"values = [1, 2, 3]
+print(values[15])",runtime_error,List index out of range
+print(missing_variable_4),runtime_error,Undefined variable
+"value = 5
+print(value + 5)",no_bug,Valid arithmetic operation
+"if x == 6
+    print('Matched')",syntax_error,Missing colon in conditional
+"a = 10
+b = 20
+print(a)
+print(b)",logic_error,Does not calculate intended sum
+"result = 9 / 0
+print(result)",runtime_error,Division by zero
+'age' + 20,runtime_error,Type mismatch
+"numbers = [6, 7]
+print(len(numbers))",no_bug,Valid list operation
+print(missing_variable_5),runtime_error,Undefined variable
+"a = 13
+b = 2
+print(a - b)",logic_error,Incorrect operation when addition is intended
+"temperature = 35
+if temperature < 30:
+    print('Hot')",logic_error,Incorrect threshold
+"length = 5
+width = 5
+area = length + width",logic_error,Incorrect rectangle area calculation
+"number = 4
+if number % 2 == 1:
+    print('Even')",logic_error,Incorrect even-number condition
+"def calculate_3(x, y)
+    return x + y",syntax_error,Missing colon in function
+"if value_8 > 10
+    print(value_8)",syntax_error,Missing colon in conditional
+"number = 2
+if number % 2 == 1:
+    print('Even')",logic_error,Incorrect even-number condition
+"score = 23
+if score < 35:
+    print('Pass')",logic_error,Potentially incorrect pass condition
+"for item_5 in range(5):
+    print(item_5)",no_bug,Valid loop
+"values = [1, 2, 3]
+print(values[13])",runtime_error,List index out of range
+print(missing_variable_3),runtime_error,Undefined variable
+"number = 10
+if number % 2 == 1:
+    print('Even')",logic_error,Incorrect even-number condition
+"age = 20
+if age > 18:
+    print('Minor')",logic_error,Incorrect condition
+"x = 10
+if x > 5:
+    print('Greater')",no_bug,Valid Python example
+"result = 2 / 0
+print(result)",runtime_error,Division by zero
+"for number_7 in range(5)
+    print(number_7)",syntax_error,Missing colon in loop
+"def function_4(x):
+    return x + 4",no_bug,Valid function
+"a = 7
+b = 2
+print(a - b)",logic_error,Incorrect operation when addition is intended
+"numbers = [1, 2]
+print(numbers[5])",runtime_error,Index out of range
+"for item_4 in range(5):
+    print(item_4)",no_bug,Valid loop
+"class Student
+    pass",syntax_error,Missing colon
+"for number_9 in range(5)
+    print(number_9)",syntax_error,Missing colon in loop
+"def function_3(x):
+    return x + 3",no_bug,Valid function
+number = int('invalid_9'),runtime_error,Invalid integer conversion
+number = int('invalid_8'),runtime_error,Invalid integer conversion
+"length = 3
+width = 5
+area = length + width",logic_error,Incorrect rectangle area calculation
+"score = 24
+if score < 35:
+    print('Pass')",logic_error,Potentially incorrect pass condition
+"numbers = [8, 9]
+print(len(numbers))",no_bug,Valid list operation
+"length = 6
+width = 5
+area = length + width",logic_error,Incorrect rectangle area calculation
+"for item_8 in range(5):
+    print(item_8)",no_bug,Valid loop
+"score = 20
+if score < 35:
+    print('Pass')",logic_error,Potentially incorrect pass condition
+"def calculate_4(x, y)
+    return x + y",syntax_error,Missing colon in function
+"if x == 8
+    print('Matched')",syntax_error,Missing colon in conditional
+"value = 9
+print(value + 5)",no_bug,Valid arithmetic operation
+"length = 10
+width = 5
+area = length + width",logic_error,Incorrect rectangle area calculation
+"number = 11
+if number % 2 == 1:
+    print('Even')",logic_error,Incorrect even-number condition
+"length = 4
+width = 5
+area = length + width",logic_error,Incorrect rectangle area calculation
+"score = 27
+if score < 35:
+    print('Pass')",logic_error,Potentially incorrect pass condition
+"for number_1 in range(5)
+    print(number_1)",syntax_error,Missing colon in loop
+print(missing_variable_1),runtime_error,Undefined variable
+"result = 7 / 0
+print(result)",runtime_error,Division by zero
+"try
+    print(x)
+except:
+    pass",syntax_error,Missing colon
+print(missing_variable_2),runtime_error,Undefined variable
+"value = 4
+print(value + 5)",no_bug,Valid arithmetic operation
+"a = 14
+b = 2
+print(a - b)",logic_error,Incorrect operation when addition is intended
+print(missing_variable_9),runtime_error,Undefined variable
+"values = [1, 2, 3]
+print(values[18])",runtime_error,List index out of range
+int('hello'),runtime_error,Invalid integer conversion
+number = int('invalid_0'),runtime_error,Invalid integer conversion
+number = int('invalid_4'),runtime_error,Invalid integer conversion
+"if x == 1
+    print('Matched')",syntax_error,Missing colon in conditional
+number = int('invalid_3'),runtime_error,Invalid integer conversion
+"a = 11
+b = 2
+print(a - b)",logic_error,Incorrect operation when addition is intended
+"numbers = [9, 10]
+print(len(numbers))",no_bug,Valid list operation
+"total = sum([1, 2, 3])
+print(total)",no_bug,Valid Python example
+"for number_5 in range(5)
+    print(number_5)",syntax_error,Missing colon in loop
+"def function_0(x):
+    return x + 0",no_bug,Valid function
+"number = 9
+if number % 2 == 1:
+    print('Even')",logic_error,Incorrect even-number condition
+"result = 4 / 0
+print(result)",runtime_error,Division by zero
+open('missing_file.txt').read(),runtime_error,File not found
+"for i in range(5):
+    print(i)",no_bug,Valid Python example
+"if value_7 > 10
+    print(value_7)",syntax_error,Missing colon in conditional
+"if x == 9
+    print('Matched')",syntax_error,Missing colon in conditional
+number = int('invalid_2'),runtime_error,Invalid integer conversion
+"result = 5 / 0
+print(result)",runtime_error,Division by zero
+"number = 3
+if number % 2 == 1:
+    print('Even')",logic_error,Incorrect even-number condition
+"for number_0 in range(5)
+    print(number_0)",syntax_error,Missing colon in loop
+number = int('invalid_6'),runtime_error,Invalid integer conversion
+"def calculate_1(x, y)
+    return x + y",syntax_error,Missing colon in function
+"length = 9
+width = 5
+area = length + width",logic_error,Incorrect rectangle area calculation
+"a = 12
+b = 2
+print(a - b)",logic_error,Incorrect operation when addition is intended
+"if value_1 > 10
+    print(value_1)",syntax_error,Missing colon in conditional
+"values = [1, 2, 3]
+print(values[17])",runtime_error,List index out of range
+print(missing_variable_8),runtime_error,Undefined variable
+number = int('invalid_1'),runtime_error,Invalid integer conversion
+"for number_4 in range(5)
+    print(number_4)",syntax_error,Missing colon in loop
+number = int('invalid_7'),runtime_error,Invalid integer conversion
+"def function_2(x):
+    return x + 2",no_bug,Valid function
+"numbers = [0, 1]
+print(len(numbers))",no_bug,Valid list operation
+print(missing_variable_6),runtime_error,Undefined variable
+"def function_1(x):
+    return x + 1",no_bug,Valid function
+"def calculate_9(x, y)
+    return x + y",syntax_error,Missing colon in function
+"value = 8
+print(value + 5)",no_bug,Valid arithmetic operation
+print(missing_variable_7),runtime_error,Undefined variable
+"def function_5(x):
+    return x + 5",no_bug,Valid function
+"if x == 0
+    print('Matched')",syntax_error,Missing colon in conditional
+"for i in range(5)
+    print(i)",syntax_error,Missing colon
+"result = 1 / 0
+print(result)",runtime_error,Division by zero
+print('Hello World'),no_bug,Valid Python example
+"a = 9
+b = 2
+print(a - b)",logic_error,Incorrect operation when addition is intended
+"my_dict = {}
+print(my_dict['name'])",runtime_error,Missing dictionary key
+"number = 8
+if number % 2 == 1:
+    print('Even')",logic_error,Incorrect parity condition
+"numbers = [1, 2]
+print(len(numbers))",no_bug,Valid list operation
+"value = 6
+print(value + 5)",no_bug,Valid arithmetic operation
+print(10 / 0),runtime_error,Division by zero
+"number = 5
+if number % 2 == 1:
+    print('Even')",logic_error,Incorrect even-number condition
+"numbers = [7, 8]
+print(len(numbers))",no_bug,Valid list operation
+"numbers = [1, 2, 3]
+print(numbers[0])",no_bug,Valid Python example
+"score = 29
+if score < 35:
+    print('Pass')",logic_error,Potentially incorrect pass condition
+print(5 + 'hello'),runtime_error,Unsupported operand types
+"data = None
+print(data.name)",runtime_error,Attribute access on None
+"for number_3 in range(5)
+    print(number_3)",syntax_error,Missing colon in loop
+"def add(a, b)
+    return a + b",syntax_error,Missing colon
+"if x == 10
+    print('Ten')",syntax_error,Missing colon
+"numbers = [1, 2, 3]
+print(len(numbers) - 1)",logic_error,Potentially incorrect length
+"a = 10
+b = 20
+print(a + b)",no_bug,Valid Python example
+"for number_2 in range(5)
+    print(number_2)",syntax_error,Missing colon in loop
+"length = 11
+width = 5
+area = length + width",logic_error,Incorrect rectangle area calculation
+"for item_3 in range(5):
+    print(item_3)",no_bug,Valid loop
+"for number_6 in range(5)
+    print(number_6)",syntax_error,Missing colon in loop
+"def function_8(x):
+    return x + 8",no_bug,Valid function
+"def calculate_5(x, y)
+    return x + y",syntax_error,Missing colon in function
+"items = [1, 2]
+items.remove(5)",runtime_error,Removing missing item
+"values = [1, 2, 3]
+print(values[12])",runtime_error,List index out of range
+"result = 0 / 0
+print(result)",runtime_error,Division by zero
+"def function_9(x):
+    return x + 9",no_bug,Valid function
+for item in items print(item),syntax_error,Invalid loop syntax
+"for number_8 in range(5)
+    print(number_8)",syntax_error,Missing colon in loop
+"value = 3
+print(value + 5)",no_bug,Valid arithmetic operation
