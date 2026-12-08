@@ -15,8 +15,7 @@ import {
 } from "lucide-react";
 import "./AIIntelligence.css";
 
-const API_URL = "http://127.0.0.1:8000";
-
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 function AIIntelligence({ code, error, onApplyFix }) {
   const [analysis, setAnalysis] = useState(null);
   const [loading, setLoading] = useState(false);
