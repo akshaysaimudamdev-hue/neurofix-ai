@@ -10,8 +10,7 @@ from pydantic import BaseModel
 from ai_routes import router as ai_router
 
 # Project root directory
-ROOT_DIR = Path(__file__).resolve().parent.parent
-
+ROOT_DIR = Path(__file__).resolve().parent
 # Add training folder to Python import path
 TRAINING_DIR = ROOT_DIR / "training"
 sys.path.insert(0, str(TRAINING_DIR))
