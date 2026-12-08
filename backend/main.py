@@ -34,6 +34,7 @@ app = FastAPI(
 app.include_router(ai_router)
 
 # Frontend connection
+# Frontend connection
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -42,7 +43,6 @@ app.add_middleware(
         "http://localhost:3000",
         "https://neurofix-ai-frontend.vercel.app",
         "https://neurofix-compiler.vercel.app",
-]
     ],
     allow_credentials=True,
     allow_methods=["*"],
