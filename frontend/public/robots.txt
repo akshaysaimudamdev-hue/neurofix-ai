@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://neurofix-compiler.vercel.app/sitemap.xml
